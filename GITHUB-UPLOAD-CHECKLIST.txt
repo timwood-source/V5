@@ -1,0 +1,48 @@
+PHS SECURITY HUB v4.1 - GITHUB UPLOAD CHECKLIST
+
+Your repo root should show these files/folders:
+
+public/
+netlify/
+google-apps-script/
+docs/
+.github/
+netlify.toml
+package.json
+.gitignore
+.env.example
+README.md
+GITHUB-UPLOAD-CHECKLIST.txt
+
+Delete from the repo before uploading (removed in v4.1):
+netlify/functions/upload-chunk.mjs
+
+Do NOT upload a real .env file.
+Do NOT put APPS_SCRIPT_URL, APPS_SCRIPT_TOKEN, Auth0 values, the calendar
+ICS links, or the Google service account key in GitHub. Those live ONLY
+in Netlify env vars.
+
+Netlify settings:
+Build command: leave blank
+Publish directory: public
+Functions directory: netlify/functions
+
+Upgrade + Google Drive setup steps: docs/V4.1-UPGRADE.md (follow in order).
+Full deployment reference: docs/DEPLOYMENT.md
+
+New in v4.1 (production hardening):
+- Attachments now live in Google Drive (Shared Drive folder). Browser
+  uploads go straight to Drive with resume-aware chunking; no base64.
+- The Google Sheet stores Drive file IDs only - no clickable download
+  links. Opening evidence requires signing in to the hub.
+- Attachment downloads stream through the hub behind officer login.
+- Report exports/prints are supervisor-only and every export is written
+  to a new append-only "Audit Log" sheet.
+- Formula-injection guard on every Sheet write (text starting with
+  = + - @ is stored as plain text; nothing is ever altered or deleted).
+- Retention Review: run retentionReview() in Apps Script to flag reports
+  older than policy in a "Retention Review" sheet. It NEVER deletes -
+  placeholder periods (7yr incidents / 3yr daily) need admin sign-off.
+- Date of birth on People Involved is now labeled optional.
+- Medical guidance note on the incident form: brief factual observations
+  only, no medical details or nurse records.
